@@ -7,7 +7,9 @@ export const login = async (req, res, next) => {
 
     const user = await User.findOne({ email }).lean();
     if (!user)
-      throw res.status(401).json({ success: false, message: "User not found" });
+      return res
+        .status(401)
+        .json({ success: false, message: "User not found" });
     const isPasswordValid = await bcrypt.compare(password, user.password);
 
     if (!isPasswordValid) {
@@ -23,13 +25,13 @@ export const login = async (req, res, next) => {
       expiresIn: process.env.ACCESS_TOKEN_EXPIRY,
     });
 
-    return res.json({
+    return res.header("x-auth-token", token).json({
       success: true,
       message: "Login Succefull",
-      token: token,
       data: user,
     });
   } catch (error) {
+    console.log("login Error: ", error);
     return res
       .status(500)
       .json({ success: false, message: "Login Fail", data: error.message });

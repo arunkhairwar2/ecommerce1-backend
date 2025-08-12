@@ -4,12 +4,12 @@ const userSchema = new mongoose.Schema(
   {
     fullname: {
       type: String,
-      required: true,
+      required: [true, "fullname is required"],
       index: true,
     },
     email: {
       type: String,
-      required: true,
+      required: [true, "email is required"],
       lowercase: true,
       trim: true,
       unique: true,
@@ -33,6 +33,14 @@ const userSchema = new mongoose.Schema(
       required: [true, "mobile number is required"],
       min: [1000000000, "Mobile number must be 10 digits"],
       max: [9999999999, "Mobile number must be 10 digits"],
+    },
+    avatar: {
+      type: String,
+      require: [true, "Avatar is required"],
+    },
+    coverImage: {
+      type: String,
+      required: [true, "CoverImage is required"],
     },
   },
   { timestamps: true }
