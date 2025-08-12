@@ -1,29 +1,37 @@
 import jwt from "jsonwebtoken";
 import { User } from "../models/user.model.js";
-import bcrypt from "bcrypt"
-export const login = async (req, res, next) =>{
-try {
-    const {email, password} = req.body;
-    const user = await User.findOne({email}).lean();
-    if(!user) throw res.status(401).json({success:false, message:
-        "User not found"
-    });
+import bcrypt from "bcrypt";
+export const login = async (req, res, next) => {
+  try {
+    const { email, password } = req.body;
+
+    const user = await User.findOne({ email }).lean();
+    if (!user)
+      throw res.status(401).json({ success: false, message: "User not found" });
     const isPasswordValid = await bcrypt.compare(password, user.password);
 
-    if(!isPasswordValid){
-        return res.status(401).json({success:false, message:"Invalid password"})
+    if (!isPasswordValid) {
+      return res
+        .status(401)
+        .json({ success: false, message: "Invalid password" });
     }
     const payload = {
-        userId: user._id,
-        email:user.email
-    }
-    const token = jwt.sign(payload, process.env.JWT_SECRET,{
-        expiresIn:"1h",
-        
+      userId: user._id,
+      email: user.email,
+    };
+    const token = jwt.sign(payload, process.env.ACCESS_TOKEN_SECRET, {
+      expiresIn: process.env.ACCESS_TOKEN_EXPIRY,
     });
 
-    return res.json({success:true, message:"Login Succefull", token:token, data: user});
-} catch (error) {
-    return res.status(500).json({success:false, message:"Login Fail", data:error.message});
-}
-}
+    return res.json({
+      success: true,
+      message: "Login Succefull",
+      token: token,
+      data: user,
+    });
+  } catch (error) {
+    return res
+      .status(500)
+      .json({ success: false, message: "Login Fail", data: error.message });
+  }
+};

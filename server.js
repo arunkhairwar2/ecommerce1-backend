@@ -2,7 +2,7 @@ import dotenv from "dotenv";
 dotenv.config();
 
 import { connectDB } from "./src/config/connectDB.js";
-import app from "./src/app.js";
+import { app } from "./src/app.js";
 import authRoutes from "./src/routes/auth.routes.js";
 const PORT = process.env.PORT || 8000;
 let isDBConnected = false;

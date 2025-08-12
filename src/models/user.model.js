@@ -5,11 +5,13 @@ const userSchema = new mongoose.Schema(
     fullname: {
       type: String,
       required: true,
+      index: true,
     },
     email: {
       type: String,
       required: true,
       lowercase: true,
+      trim: true,
       unique: true,
     },
     password: {
@@ -24,7 +26,7 @@ const userSchema = new mongoose.Schema(
       type: Number,
       required: [true, "Pin Code is required"],
       min: [100000, "Pin code must be 6 digits"],
-      max:[999999, "Pin code must be 6 digits"],
+      max: [999999, "Pin code must be 6 digits"],
     },
     mobileNumber: {
       type: Number,
